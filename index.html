@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Very Important Question 👀</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff6b81,#ffb6c1);
+overflow:hidden;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:25px;
+width:90%;
+max-width:500px;
+text-align:center;
+box-shadow:0 20px 40px rgba(0,0,0,.2);
+transition:.4s;
+}
+
+h1{
+margin-bottom:20px;
+}
+
+p{
+font-size:18px;
+margin-bottom:25px;
+}
+
+button{
+padding:15px 35px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+font-size:18px;
+margin:10px;
+transition:.25s;
+}
+
+.yes{
+background:#ff4f7b;
+color:white;
+}
+
+.no{
+background:#444;
+color:white;
+position:absolute;
+}
+
+.hidden{
+display:none;
+}
+
+.confetti{
+position:absolute;
+font-size:30px;
+animation:fall 3s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-100vh);}
+100%{transform:translateY(100vh);}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card" id="card">
+
+<h1>Hey Dima 👀❤️</h1>
+
+<p>I have one very important question...</p>
+
+<button class="yes" onclick="next()">
+Start Mission 🕷️
+</button>
+
+</div>
+
+<button class="no hidden" id="noBtn">
+No 😒
+</button>
+
+
+<script>
+
+let step=0;
+
+function next(){
+
+step++;
+
+if(step==1){
+
+card.innerHTML=`
+<h1>Question #1 ❤️</h1>
+
+<p>Dima, do you enjoy spending time with me?</p>
+
+<button class="yes" onclick="next()">
+Yes 😊
+</button>
+
+<button class="yes" onclick="next()">
+Of course 😌
+</button>
+`;
+
+}
+
+else if(step==2){
+
+card.innerHTML=`
+<h1>Question #2 🍿</h1>
+
+<p>Dima, would popcorn make everything even better?</p>
+
+<button class="yes" onclick="next()">
+Definitely 🍿
+</button>
+
+<button class="yes" onclick="next()">
+100% 🍿
+</button>
+`;
+
+}
+
+else{
+
+card.innerHTML=`
+<h1>🎉 Congratulations Dima!</h1>
+
+<p>You unlocked your reward ❤️</p>
+
+<h2>A Date With Me? 🥹</h2>
+
+<p>
+
+📅 <b>Thursday — 30/07</b><br><br>
+
+🕷️ Spider-Man at the Cinema 🍿
+
+</p>
+
+<button class="yes" onclick="yesClicked()">
+YES ❤️
+</button>
+`;
+
+noBtn.classList.remove("hidden");
+
+moveButton();
+
+}
+
+}
+
+
+const noBtn=document.getElementById("noBtn");
+
+
+function moveButton(){
+
+let x=Math.random()*(window.innerWidth-150);
+
+let y=Math.random()*(window.innerHeight-80);
+
+noBtn.style.left=x+"px";
+
+noBtn.style.top=y+"px";
+
+}
+
+
+noBtn.addEventListener("mouseover",moveButton);
+
+noBtn.addEventListener("click",moveButton);
+
+noBtn.addEventListener("touchstart",function(e){
+
+e.preventDefault();
+
+moveButton();
+
+});
+
+
+function yesClicked(){
+
+card.innerHTML=`
+
+<h1>YAAAAAY Dima ❤️</h1>
+
+<h2>It's a Date!! 🥹</h2>
+
+<p>
+
+📅 Thursday 30/07
+
+<br><br>
+
+🕷️ Spider-Man
+
+<br><br>
+
+🍿 Popcorn is on me.
+
+<br><br>
+
+I can't wait to see you ❤️
+
+</p>
+
+`;
+
+
+for(let i=0;i<50;i++){
+
+let c=document.createElement("div");
+
+c.className="confetti";
+
+c.innerHTML=["❤️","🎉","✨","🍿","🕷️"][Math.floor(Math.random()*5)];
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.animationDuration=(2+Math.random()*3)+"s";
+
+document.body.appendChild(c);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
